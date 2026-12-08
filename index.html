@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Amazon FBA vs FBM Profit Calculator | Standalone Edition</title>
+  <meta name="description" content="Run the standalone Amazon FBA vs FBM profit calculator. Compare per-unit and monthly profit, margins and break-even prices using your costs.">
+  <link rel="canonical" href="https://www.onlybesttools.com/p/amazon-fba-vs-fbm-profit-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amazon FBA vs FBM Profit Calculator">
+  <meta property="og:description" content="Compare the same product under FBA and FBM using your own costs. See profit, margin and break-even in USD.">
+  <meta property="og:site_name" content="Only Best Tools">
+  <style>body { margin:0; background:#f4f7fc; font:16px system-ui,sans-serif; }</style>
+  <style type='text/css'>
+body.av-shell main.ob-wrap:has(#obt-fba) { width:100%; max-width:none; margin:0; padding:0; }
+#obt-fba {
+ --fc-ink:#142743; --fc-muted:#485e7c; --fc-soft:#f0f5fc; --fc-line:#dce6f3;
+ --fc-blue:#244fe0; --fc-blue-dark:#1a3daf; --fc-green:#14765e;
+ width:100%; padding:0 0 54px; color:var(--fc-ink); background:#f4f7fc;
+ font-family:system-ui,sans-serif; line-height:1.44;
+}
+#obt-fba, #obt-fba * { box-sizing:border-box; }
+#obt-fba :is(.fc-hero-inner,.fc-fx-bar,.fc-work,.fc-guide) { width:min(1216px,calc(100% - 32px)); margin-inline:auto; }
+#obt-fba #fc-form { margin:0; }
+#obt-fba .fc-hero {
+ margin:0 0 clamp(15px,2vw,25px); border-block-end:1px solid #384f77;
+ background:radial-gradient(ellipse at 12% 115%,#123f48 0,transparent 54%),linear-gradient(110deg,#102642,#14284c 63%,#182e58);
+ color:#fff;
+}
+#obt-fba .fc-hero-inner { display:grid; grid-template-columns:minmax(0,1.3fr) auto; gap:clamp(10px,2.2vw,30px); align-items:center; padding:clamp(15px,2.4vw,35px) 0; }
+#obt-fba .fc-hero h1 { font-size:clamp(1.65rem,3.25vw,2.7rem); margin:5px 0 8px; line-height:1.06; color:#fff; letter-spacing:-.045em; text-wrap:balance; }
+#obt-fba .fc-hero p { color:#e3edfd; max-width:61ch; font-size:clamp(.83rem,1.24vw,.97rem); margin:0; }
+#obt-fba .fc-tools-back { color:#d3e2ff; font-size:.81rem; text-underline-offset:3px; }
+#obt-fba .fc-hero .fc-actions { justify-content:end; align-items:center; }
+#obt-fba .fc-hero button { color:#f4f7ff; background:#223d66; border-color:#567299; }
+#obt-fba .fc-hero button:hover { background:#2c4f82; }
+#obt-fba .fc-hero button.fc-primary { background:var(--fc-blue); border-color:#4872f7; }
+#obt-fba .fc-hero button.fc-primary:hover { background:#2856f0; }
+#obt-fba .fc-hero button[data-fc-act=reset] { background:transparent; }
+#obt-fba .fc-hero :is(a,button):focus-visible { outline-color:#a9c4ff; }
+#obt-fba .fc-card, #obt-fba .fc-stat {
+ margin:0; padding:clamp(12px,1.65vw,22px); min-width:0; border:1px solid var(--fc-line);
+ border-radius:16px; background:#fff; box-shadow:0 3px 10px #233c6a0b;
+}
+#obt-fba .fc-fx-bar { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:12px 16px; align-items:center; margin:0 auto clamp(12px,2vw,22px); padding-block:10px; }
+#obt-fba .fc-fx-facts, #obt-fba .fc-fx-controls { display:grid; gap:7px 12px; align-items:center; }
+#obt-fba .fc-fx-facts { grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); }
+#obt-fba .fc-fx-controls { grid-template-columns:minmax(110px,1fr) minmax(102px,1fr) auto; }
+#obt-fba .fc-kicker { display:block; font-size:.7rem; font-weight:750; color:#4d6383; }
+#obt-fba .fc-rate { display:grid; min-width:0; }
+#obt-fba .fc-rate output { color:var(--fc-blue-dark); font-variant-numeric:tabular-nums; font-weight:820; }
+#obt-fba .fc-rate small { color:var(--fc-muted); font-size:.72rem; }
+#obt-fba .fc-work { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(12px,2vw,24px); align-items:start; }
+#obt-fba .fc-inputs, #obt-fba .fc-results { display:grid; gap:clamp(10px,1.4vw,18px); min-width:0; }
+#obt-fba .fc-results { scroll-margin-top:87px; }
+#obt-fba .fc-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.3vw,15px); }
+#obt-fba h2, #obt-fba h3, #obt-fba legend { margin:0 0 8px; color:var(--fc-ink); font-size:clamp(1.02rem,1.4vw,1.26rem); line-height:1.18; font-weight:810; letter-spacing:-.018em; }
+#obt-fba h3, #obt-fba legend { font-size:.91rem; }
+#obt-fba p { margin:0 0 .55rem; color:var(--fc-muted); overflow-wrap:anywhere; }
+#obt-fba .fc-help { font-size:.75rem; margin:7px 0 0; }
+#obt-fba .fc-market &gt; label { margin:7px 0; }
+#obt-fba .fc-sku &gt; label { margin-bottom:8px; }
+#obt-fba fieldset { border:0; margin:0; padding:0; min-inline-size:0; }
+#obt-fba .fc-product-fields legend { margin-top:2px; }
+#obt-fba .fc-method-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; margin-top:12px; }
+#obt-fba .fc-method-grid fieldset { padding:8px; border:1px solid #dbe6f7; border-radius:9px; background:#f4f7ff; }
+#obt-fba .fc-method-grid fieldset:last-child { border-color:#d1e8e1; background:#f3faf7; }
+#obt-fba .fc-method-grid legend { padding:0 3px; margin-bottom:4px; }
+#obt-fba .fc-fields { display:grid; gap:7px 10px; }
+#obt-fba .fc-two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#obt-fba .fc-method-fba .fc-two { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#obt-fba label { display:grid; gap:3px; align-content:start; min-width:0; margin:0; color:#2d4364; font-size:.8rem; line-height:1.28; font-weight:720; overflow-wrap:anywhere; }
+#obt-fba :is(input,select,button) { font:inherit; }
+#obt-fba :is(input:not([type=checkbox]),select) { padding:6px 8px; width:100%; min-width:0; min-height:39px; border:1px solid #bbcce4; border-radius:8px; color:var(--fc-ink); background:#fbfdff; font-size:.9rem; font-weight:570; }
+#obt-fba input[type=number] { font-variant-numeric:tabular-nums; }
+#obt-fba input:disabled { opacity:.63; }
+#obt-fba :is(a,button,input,select):focus-visible { outline:3px solid var(--fc-blue); outline-offset:2px; }
+#obt-fba .fc-check { display:flex; align-items:center; gap:6px; min-height:28px; }
+#obt-fba .fc-check input { width:17px; height:17px; margin:0; flex:none; accent-color:var(--fc-blue); }
+#obt-fba fieldset .fc-check { grid-column:1/-1; }
+#obt-fba .fc-pills, #obt-fba .fc-actions { display:flex; flex-wrap:wrap; align-items:end; gap:6px; }
+#obt-fba .fc-actions label { flex:1 1 130px; }
+#obt-fba button { display:inline-flex; align-items:center; justify-content:center; min-height:38px; border:1px solid #c4d4ef; border-radius:9px; padding:6px 10px; color:#2543a3; background:#fff; font-size:.81rem; font-weight:750; line-height:1.18; cursor:pointer; }
+#obt-fba button:hover { background:#ebf2ff; }
+#obt-fba button:disabled { opacity:.64; cursor:wait; }
+#obt-fba .fc-pills button { min-height:32px; padding:5px 8px; }
+#obt-fba button[aria-pressed=&quot;true&quot;] { color:#fff; background:var(--fc-blue); border-color:var(--fc-blue); }
+#obt-fba .fc-winner { border-inline-start:4px solid var(--fc-blue); background:#f2f6ff; }
+#obt-fba .fc-winner h2 { margin-bottom:4px; }
+#obt-fba .fc-winner p { margin:0; color:#173c90; font-weight:760; }
+#obt-fba .fc-stat { border-block-start:4px solid var(--fc-blue); overflow-wrap:anywhere; }
+#obt-fba .fc-stat[data-fc-result=&quot;FBM&quot;] { border-block-start-color:var(--fc-green); }
+#obt-fba .fc-stat h3 { color:var(--fc-blue-dark); margin-bottom:5px; }
+#obt-fba .fc-stat[data-fc-result=&quot;FBM&quot;] h3 { color:var(--fc-green); }
+#obt-fba .fc-stat h3 span { color:#506582; font-size:.77em; font-weight:660; }
+#obt-fba .fc-stat strong { font-size:clamp(1.3rem,3.8vw,2.45rem); font-variant-numeric:tabular-nums; letter-spacing:-.05em; line-height:1.08; }
+#obt-fba .fc-stat strong[data-loss=true] { color:#a22542; }
+#obt-fba .fc-stat p { font-size:.76rem; margin:4px 0 8px; }
+#obt-fba :is(dl,dd) { margin:0; }
+#obt-fba dl div { display:flex; flex-wrap:wrap; justify-content:space-between; padding:4px 0; gap:1px 6px; border-block-end:1px solid var(--fc-line); }
+#obt-fba dt, #obt-fba dd { font-size:.76rem; }
+#obt-fba dd { font-variant-numeric:tabular-nums; font-weight:800; color:#20386c; }
+#obt-fba dl div:last-child { border:0; }
+#obt-fba dl div:last-child dd { color:#183ca9; }
+#obt-fba .fc-chart-row { display:grid; grid-template-columns:33px minmax(10px,1fr) minmax(60px,auto); gap:7px; align-items:center; margin:5px 0; font-size:.83rem; font-variant-numeric:tabular-nums; }
+#obt-fba .fc-chart-track { height:9px; border-radius:999px; overflow:hidden; background:#eaf0fb; }
+#obt-fba .fc-chart-track span { display:block; height:100%; border-radius:inherit; background:#3156d5; }
+#obt-fba .fc-chart-row:nth-child(2) .fc-chart-track span { background:#187167; }
+#obt-fba .fc-chart-row.fc-loss .fc-chart-track span { background:repeating-linear-gradient(-45deg,#942b41 0 4px,#d8788c 4px 8px); }
+#obt-fba table { width:100%; border-collapse:collapse; font-size:.84rem; font-variant-numeric:tabular-nums; }
+#obt-fba th, #obt-fba td { padding:6px 5px; border-bottom:1px solid var(--fc-line); text-align:right; overflow-wrap:anywhere; }
+#obt-fba th:first-child { text-align:left; }
+#obt-fba .fc-controls .fc-actions { margin:6px 0; }
+#obt-fba :is(.fc-controls,.fc-results) p { font-size:.84rem; }
+#obt-fba .fc-saved { display:flex; align-items:center; gap:5px; flex-wrap:wrap; overflow-wrap:anywhere; border-top:1px solid var(--fc-line); margin-top:7px; padding-top:7px; }
+#obt-fba .fc-saved span { flex:1 1 125px; }
+#obt-fba .fc-status:empty { display:none; }
+#obt-fba .fc-status:not(:empty) { padding:9px 12px; margin:0; background:#eaf1ff; border-radius:10px; color:#153a8b; }
+#obt-fba .fc-guide { margin:25px auto 0; max-width:920px; font-size:.92rem; }
+#obt-fba .fc-guide h2:not(:first-child) { margin-top:1.24rem; }
+#obt-fba .fc-guide li { margin-bottom:6px; }
+#obt-fba .fc-guide :is(ul,ol) { padding-inline-start:1.2em; }
+@media(max-width:1100px) { #obt-fba .fc-fx-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } #obt-fba .fc-fx-controls { grid-template-columns:repeat(2,minmax(0,1fr)); } #obt-fba #fc-refresh { justify-self:start; grid-column:1/-1; } }
+@media(max-width:850px) {
+ #obt-fba .fc-hero-inner, #obt-fba .fc-work { grid-template-columns:minmax(0,1fr); }
+ #obt-fba .fc-hero .fc-actions { justify-content:start; }
+ #obt-fba .fc-fx-bar { grid-template-columns:minmax(0,1fr); }
+ #obt-fba .fc-fx-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #obt-fba :is(button,select,input:not([type=checkbox])) { min-height:42px; }
+}
+@media(max-width:639px) {
+ #obt-fba :is(.fc-stats,.fc-inputs .fc-two,.fc-fx-facts) { grid-template-columns:minmax(0,1fr); }
+ #obt-fba .fc-fx-facts { gap:8px; }
+}
+@media(max-width:420px) {
+ #obt-fba :is(.fc-hero-inner,.fc-fx-bar,.fc-work,.fc-guide) { width:calc(100% - 24px); }
+ #obt-fba .fc-stats { gap:7px; }
+ #obt-fba .fc-stat { padding:9px; }
+ #obt-fba :is(dt,dd) { font-size:.67rem; }
+ #obt-fba table { font-size:.76rem; }
+ #obt-fba th, #obt-fba td { padding-inline:2px; }
+}
+@media print {
+ body:has(#obt-fba) :is(.site-h,.site-f,#ob-consent,#obt-fba .fc-inputs,#obt-fba .fc-hero,#obt-fba .fc-fx-controls,#obt-fba .fc-controls,#obt-fba .fc-guide,#obt-fba #fc-status) { display:none!important; }
+ #obt-fba, #obt-fba .fc-work { display:block; margin:0; padding:0; width:100%; background:white; }
+ #obt-fba :is(.fc-card,.fc-stat) { box-shadow:none; break-inside:avoid; }
+}
+
+
+</style>
+</head>
+<body>
+  <main aria-label="Standalone profit calculator">
+    <section class='fc-wrap' id='obt-fba'><form id='fc-form'><header class='fc-hero'><div class='fc-hero-inner'><div><a class='fc-tools-back' href='https://www.onlybesttools.com/p/amazon-fba-vs-fbm-profit-calculator.html'>Open on Only Best Tools</a><h1>Amazon FBA vs FBM Profit Calculator</h1><p>Compare Amazon fulfillment costs, margins and break-even prices for the same product. Enter costs in your marketplace currency and review both results in USD.</p></div><div class='fc-actions'><button class='fc-primary' type='submit'>Calculate profit</button><button data-fc-act='compare' type='button'>Go to comparison</button><button data-fc-act='reset' type='button'>Reset inputs</button></div></div></header><noscript><p>Enable JavaScript to calculate and export estimates. The guide below remains available.</p></noscript><section aria-label='Currency and exchange rate' class='fc-card fc-fx-bar'><div class='fc-fx-facts'><div><span class='fc-kicker'>Reporting currency</span><strong>USD ($)</strong></div><div><span class='fc-kicker'>Active exchange rate</span><div class='fc-rate'><output aria-live='polite' id='fc-fx'></output><small id='fc-fx-source'></small></div></div></div><div class='fc-fx-controls'><label class='fc-check'><input name='manual' type='checkbox'/> Use my own exchange rate</label><label>USD per marketplace currency unit <input disabled='disabled' max='10000' min='.000001' name='rate' required='required' step='any' type='number' value='1.085'/></label><button data-fc-act='refresh' id='fc-refresh' type='button'>Refresh live FX rate</button></div></section><div class='fc-work'><div class='fc-inputs'><section aria-labelledby='fc-market-title' class='fc-card fc-market'><h2 id='fc-market-title'>Marketplace and product</h2><div aria-label='Load marketplace example' class='fc-pills' role='group'><button data-fc-market='IE' type='button'>Ireland</button><button data-fc-market='US' type='button'>US</button><button data-fc-market='UK' type='button'>UK</button><button data-fc-market='DE' type='button'>Germany</button><button data-fc-market='CA' type='button'>Canada</button><button data-fc-market='AE' type='button'>UAE</button></div><label>Marketplace<select name='market'><option value='IE'>Ireland &#8212; EUR</option><option value='US'>United States &#8212; USD</option><option value='UK'>United Kingdom &#8212; GBP</option><option value='DE'>Germany &#8212; EUR</option><option value='CA'>Canada &#8212; CAD</option><option value='AE'>United Arab Emirates &#8212; AED</option></select></label><div class='fc-sku fc-fields fc-two'><label>Product / SKU <input maxlength='96' name='product' placeholder='Optional internal name' value=''/></label><label for='fc-units'>Monthly units<input id='fc-units' max='10000000' min='0' name='units' required='required' step='1' type='number' value='0'/></label></div><fieldset class='fc-product-fields'><legend>Price, product cost and tax</legend><div class='fc-fields fc-two'><label for='fc-price'>Selling price<input id='fc-price' max='10000000' min='0' name='price' required='required' step='.01' type='number' value='0'/></label><label for='fc-cost'>Landed product cost<input id='fc-cost' max='10000000' min='0' name='cost' required='required' step='.01' type='number' value='0'/></label><label for='fc-tax'>VAT / sales tax %<input id='fc-tax' max='50' min='0' name='tax' required='required' step='.01' type='number' value='0'/></label><label class='fc-check'><input name='included' type='checkbox'/> Selling price includes VAT / sales tax</label></div></fieldset><p class='fc-help'>Enter your own prices, fees and costs. Changing marketplaces clears this form so you can enter amounts in the selected currency.</p></section><section aria-labelledby='fc-fees' class='fc-card fc-fee-panel'><h2 id='fc-fees'>Fees, marketing and fulfillment</h2><fieldset class='fc-shared-costs'><legend>Shared selling costs</legend><div class='fc-fields fc-two'><label for='fc-ref'>Referral fee %<input id='fc-ref' max='100' min='0' name='ref' required='required' step='.01' type='number' value='0'/></label><label for='fc-other'>Other cost per unit<input id='fc-other' max='10000000' min='0' name='other' required='required' step='.01' type='number' value='0'/></label><label for='fc-ads'>Ad spend per unit<input id='fc-ads' max='10000000' min='0' name='ads' required='required' step='.01' type='number' value='0'/></label><label for='fc-returns'>Returns allowance %<input id='fc-returns' max='100' min='0' name='returns' required='required' step='.01' type='number' value='0'/></label></div></fieldset><div class='fc-method-grid'><fieldset class='fc-method-fba'><legend>Fulfillment by Amazon</legend><div class='fc-fields fc-two'><label for='fc-fbaFee'>FBA fulfillment fee<input id='fc-fbaFee' max='10000000' min='0' name='fbaFee' required='required' step='.01' type='number' value='0'/></label><label for='fc-inbound'>FBA inbound freight / unit<input id='fc-inbound' max='10000000' min='0' name='inbound' required='required' step='.01' type='number' value='0'/></label><label for='fc-storage'>FBA storage / unit<input id='fc-storage' max='10000000' min='0' name='storage' required='required' step='.01' type='number' value='0'/></label></div></fieldset><fieldset class='fc-method-fbm'><legend>Fulfilled by Merchant</legend><div class='fc-fields fc-two'><label for='fc-shipping'>FBM postage / unit<input id='fc-shipping' max='10000000' min='0' name='shipping' required='required' step='.01' type='number' value='0'/></label><label for='fc-handling'>FBM packing and handling<input id='fc-handling' max='10000000' min='0' name='handling' required='required' step='.01' type='number' value='0'/></label></div></fieldset></div></section></div><section aria-labelledby='fc-result-heading' class='fc-results' id='fc-results'><div class='fc-card fc-winner'><h2 id='fc-result-heading' tabindex='-1'>Results in US dollars</h2><p aria-live='polite' id='fc-winner'>Enter your prices and costs to compare FBA and FBM.</p></div><div class='fc-stats'><article class='fc-stat' data-fc-result='FBA'><h3>FBA <span>Amazon</span></h3><strong data-fc='profit'></strong><p data-fc='local'></p><dl><div><dt>Profit margin</dt><dd data-fc='margin'></dd></div><div><dt>Modeled ROI</dt><dd data-fc='roi'></dd></div><div><dt>Fees and fulfillment</dt><dd data-fc='fees'></dd></div><div><dt>Break-even price, incl. tax</dt><dd data-fc='breakEven'></dd></div><div><dt>Monthly profit</dt><dd data-fc='monthly'></dd></div></dl></article><article class='fc-stat' data-fc-result='FBM'><h3>FBM <span>Merchant</span></h3><strong data-fc='profit'></strong><p data-fc='local'></p><dl><div><dt>Profit margin</dt><dd data-fc='margin'></dd></div><div><dt>Modeled ROI</dt><dd data-fc='roi'></dd></div><div><dt>Fees and fulfillment</dt><dd data-fc='fees'></dd></div><div><dt>Break-even price, incl. tax</dt><dd data-fc='breakEven'></dd></div><div><dt>Monthly profit</dt><dd data-fc='monthly'></dd></div></dl></article></div><section aria-labelledby='fc-chart-title' class='fc-card'><h2 id='fc-chart-title'>Profit per unit</h2><p>Each bar is relative to the larger absolute result. Losses use a striped bar and a minus sign.</p><div id='fc-chart'></div></section><section class='fc-card'><h2>Cost breakdown</h2><table><thead><tr><th scope='col'>Per unit</th><th scope='col'>FBA</th><th scope='col'>FBM</th></tr></thead><tbody id='fc-lines'></tbody></table></section><section class='fc-card fc-controls'><h2>Export and save scenarios</h2><div class='fc-actions'><button data-fc-act='pdf' type='button'>Download PDF</button><button data-fc-act='print' type='button'>Print results</button><button data-fc-act='copy' type='button'>Copy results</button><button data-fc-act='share' type='button'>Copy scenario link</button></div><p>Saved scenarios stay in this browser. A copied scenario link contains the current inputs and USD exchange rate, so share it only with people who should see the figures.</p><div class='fc-actions'><label>Scenario name <input id='fc-scenario' maxlength='80' placeholder='Example: UK base case'/></label><button data-fc-act='save' type='button'>Save scenario</button></div><div id='fc-saved'></div></section><p aria-live='polite' class='fc-status' id='fc-status' role='status'></p></section></div></form><article class='fc-guide fc-card'><h2>How to use the FBA vs FBM calculator</h2><ol><li>Choose the marketplace and enter costs in its currency. Enter current fee estimates for your product and category. The worked example below is separate from your inputs.</li><li>Enter the selling price, landed unit cost and monthly volume. Landed cost should include the product and freight or duties to bring it into your supply chain. Enter FBA inbound shipping separately only if it is not already counted.</li><li>Specify whether your selling price includes tax. Add the referral percentage, other shared costs, and any ad spend or return allowance. Then enter FBA fulfillment, inbound and storage versus FBM postage, packing and handling.</li><li>Compare profit per unit and monthly profit. Use the break-even amount to see the tax-inclusive price needed to cover modeled costs, or save a scenario to test a slower month.</li></ol><h2>How profit, margin and break-even are calculated</h2><ul><li><strong>Unit profit:</strong> Revenue excluding tax minus landed cost, referral fee, fulfillment, other fees, ads and return allowance. Referral and returns percentages apply to gross price in this model.</li><li><strong>Monthly profit:</strong> Unit profit multiplied by units sold. Zero units gives zero projected monthly profit. Any fixed monthly overhead needs to be budgeted separately.</li><li><strong>Margin and ROI:</strong> Margin divides unit profit by revenue excluding tax. The modeled ROI divides unit profit by cost plus inbound and other cost for FBA, or by cost plus handling and other cost for FBM. A zero denominator has no meaningful percentage.</li><li><strong>Break-even:</strong> Fixed per-unit cost divided by the fraction of gross price remaining after tax and the two percentages. When that fraction is zero or negative, increasing price alone cannot produce a meaningful break-even figure with those assumptions.</li></ul><h2>Example: compare a product priced at $120</h2><p>With 20% tax included, the $120 example leaves $100 before fees. Suppose cost is $40, the modeled referral fee is $12, return allowance is $6, ads are $2 and other costs are $1. If FBA fulfillment, inbound and storage total $11, FBA leaves $28 per unit. If FBM shipping and handling total $12, FBM leaves $27 per unit. At ten units, that is $280 versus $270. The figures illustrate the model and are not actual Amazon fees.</p><h2>Exchange rates, reporting and scope</h2><p>The calculator multiplies the result in the marketplace currency by the shown USD rate. Only the Refresh button requests live USD rates from ExchangeRate-API. <a href='https://www.exchangerate-api.com'>Rates By Exchange Rate API</a>. It sends no calculator inputs. The starting exchange rate is an estimate. A manual or restored scenario rate remains in effect until you choose to replace it. This calculator estimates one SKU, assumes the same selling price and volume for both methods, and does not account for every fee tier, promotion, reserve, carrier surcharge, income tax or payments conversion charge.</p><p>Use <a href='https://sell.amazon.com/pricing/estimate'>Amazon&#8217;s official fee estimator</a> to find applicable fees for an actual listing. Read <a href='https://sell.amazon.com/blog/fba-vs-fbm'>Amazon&#8217;s fulfillment overview</a> and the <a href='https://www.onlybesttools.com/2026/12/blog-post_461.html'>Only Best Tools guide to choosing FBA or FBM</a> for the operating trade-offs.</p></article></section><script type='text/javascript'>//<![CDATA[
+(function(){
+const MARKETPLACES = {
+      IE: { name: "Amazon Ireland (.ie)", currency: "EUR", symbol: "€", rateToUSD: 1.0850 },
+      US: { name: "Amazon US (.com)", currency: "USD", symbol: "$", rateToUSD: 1.0000 },
+      UK: { name: "Amazon UK (.co.uk)", currency: "GBP", symbol: "£", rateToUSD: 1.2700 },
+      DE: { name: "Amazon Germany (.de)", currency: "EUR", symbol: "€", rateToUSD: 1.0850 },
+      CA: { name: "Amazon Canada (.ca)", currency: "CAD", symbol: "C$", rateToUSD: 0.7150 },
+      AE: { name: "Amazon UAE (.ae)", currency: "AED", symbol: "AED ", rateToUSD: 0.2723 }
+    };
+'use strict';
+const root=document.getElementById('obt-fba');
+if(!root)return;
+const form=root.querySelector('form');
+const controls=form.elements;
+const byId=id=>root.querySelector('#fc-'+id);
+const STORAGE_KEY='obt-fba-scenarios-v1';
+const numeric=['units','price','cost','tax','ref','other','ads','returns','fbaFee','inbound','storage','shipping','handling'];
+const scenarioKeys=['market','product',...numeric,'included','manual','rate','snapshot'];
+let current=null;
+let frozenRate=null;
+let calculated=null;
+let pdfLibrary=null;
+const live={rates:{}, when:''};
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const money=n=>usd.format(Math.abs(n)<.005?0:n);
+const percent=n=>n===null?'Unavailable':n.toFixed(1)+'%';
+const fmtRate=n=>n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:6,useGrouping:false});
+const note=message=>{byId('status').textContent=message;};
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
+const positive=n=>Number.isFinite(n)&&n>=.000001&&n<=10000;
+const marketCode=code=>Object.prototype.hasOwnProperty.call(MARKETPLACES,code);
+const rateDetails=mp=>{
+ if(mp.currency==='USD')return {rate:1,source:'USD base currency'};
+ if(controls.manual.checked&&positive(controls.rate.valueAsNumber))return {rate:controls.rate.valueAsNumber,source:'Manual rate'};
+ if(frozenRate!==null)return {rate:frozenRate,source:'Saved scenario rate'};
+ const n=live.rates[mp.currency];
+ if(positive(n))return {rate:n,source:live.when?'Live daily rate · '+live.when:'Live daily rate'};
+ return {rate:mp.rateToUSD,source:'Fallback exchange rate'};
+};
+function syncControls(mp){
+ const {rate,source}=rateDetails(mp);
+ controls.manual.disabled=mp.currency==='USD';
+ controls.rate.disabled=!controls.manual.checked||mp.currency==='USD';
+ if(controls.rate.disabled)controls.rate.value=String(rate);
+ byId('fx').textContent='1 '+mp.currency+' = '+fmtRate(rate)+' USD';
+ byId('fx-source').textContent=source;
+ root.querySelectorAll('[data-fc-market]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fcMarket===controls.market.value)));
+ return {rate,source};
+}
+function parts(input,mode){
+ const shipping=mode==='FBA'?input.fbaFee+input.inbound:input.shipping;
+ const storage=mode==='FBA'?input.storage:input.handling;
+ const fees=input.referral+input.other+shipping+storage;
+ const profit=input.net-input.cost-fees-input.ads-input.returnCost;
+ const capital=input.cost+input.other+(mode==='FBA'?input.inbound:input.handling);
+ const breakEven=input.denom>1e-12?(input.cost+input.other+shipping+storage+input.ads)/input.denom:null;
+ return {shipping,storage,fees,profit,breakEven,margin:input.net>0?100*profit/input.net:null,roi:capital>0?100*profit/capital:null};
+}
+function winner(a,b){
+ const gap=a-b;
+ if(a<-.005 && b<-.005){
+  if(Math.abs(gap)<.005)return 'Both methods lose '+money(Math.abs(a))+' per unit.';
+  return 'Both methods lose money. '+(gap>0?'FBA':'FBM')+' loses '+money(Math.abs(gap))+' less per unit.';
+ }
+ if(Math.abs(gap)<.005)return 'FBA and FBM are tied at '+money(a)+' per unit.';
+ return (gap>0?'FBA':'FBM')+' is ahead by '+money(Math.abs(gap))+' per unit.';
+}
+function renderResult(result){
+ const {FBA,FBM,input,mp,rate}=result;
+ const local=new Intl.NumberFormat('en-US',{style:'currency',currency:mp.currency});
+ const write=(scope,key,text)=>{scope.querySelector('[data-fc="'+key+'"]').textContent=text;};
+ byId('winner').textContent=numeric.every(key=>input[key]===0)
+  ? 'Enter your prices and costs to compare FBA and FBM.'
+  : winner(FBA.profit*rate,FBM.profit*rate);
+ for(const [mode,cost] of Object.entries({FBA,FBM})){
+  const scope=root.querySelector('[data-fc-result="'+mode+'"]');
+  write(scope,'profit',money(cost.profit*rate));
+  scope.querySelector('[data-fc=profit]').dataset.loss=String(cost.profit<0);
+  write(scope,'local',local.format(cost.profit)+' per unit');
+  write(scope,'margin',percent(cost.margin));
+  write(scope,'roi',percent(cost.roi));
+  write(scope,'fees',money(cost.fees*rate));
+  write(scope,'breakEven',cost.breakEven===null?'Unavailable':money(cost.breakEven*rate));
+  write(scope,'monthly',money(cost.profit*rate*input.units));
+ }
+ const rows=result.rows;
+ byId('lines').replaceChildren(...rows.map(([label,a,b])=>{const row=node('tr',null);const head=node('th',label);head.scope='row';row.append(head,node('td',money(a*rate)),node('td',money(b*rate)));return row;}));
+ const max=Math.max(Math.abs(FBA.profit),Math.abs(FBM.profit),1e-9);
+ byId('chart').replaceChildren(...Object.entries({FBA,FBM}).map(([mode,cost])=>{
+  const row=node('div',null,'fc-chart-row'+(cost.profit<0?' fc-loss':''));
+  const track=node('div',null,'fc-chart-track');track.setAttribute('aria-hidden','true');
+  const bar=node('span',null);bar.style.width=100*Math.abs(cost.profit)/max+'%';track.append(bar);
+  row.append(node('strong',mode),track,node('span',money(cost.profit*rate)));return row;
+ }));
+}
+function calculate(showError=false){
+ const mp=MARKETPLACES[controls.market.value];
+ const {rate,source}=syncControls(mp);
+ if(!form.checkValidity()){
+  calculated=null;
+  byId('winner').textContent='Enter valid values to refresh the estimate.';
+  byId('results').querySelectorAll('[data-fc]').forEach(el=>el.textContent='—');
+  byId('lines').replaceChildren();
+  byId('chart').replaceChildren();
+  if(showError)form.reportValidity();
+  return false;
+ }
+ const x=Object.fromEntries(numeric.map(k=>[k,controls[k].valueAsNumber]));
+ const taxFactor=1+x.tax/100;
+ x.gross=controls.included.checked?x.price:x.price*taxFactor;
+ x.net=controls.included.checked?x.price/taxFactor:x.price;
+ x.referral=x.gross*x.ref/100;
+ x.returnCost=x.gross*x.returns/100;
+ x.denom=1/taxFactor-x.ref/100-x.returns/100;
+ const FBA=parts(x,'FBA'),FBM=parts(x,'FBM');
+ const equal=(label,value)=>[label,value,value];
+ const rows=[equal('Gross sale',x.gross),equal('VAT / sales tax',x.net-x.gross),equal('Landed product cost',-x.cost),equal('Referral fee',-x.referral),['Fulfillment and shipping',-FBA.shipping,-FBM.shipping],['Storage and handling',-FBA.storage,-FBM.storage],equal('Other costs',-x.other),equal('Ad spend',-x.ads),equal('Return allowance',-x.returnCost),['Net profit',FBA.profit,FBM.profit]];
+ calculated={mp,rate,source,input:x,FBA,FBM,rows};
+ renderResult(calculated);
+ return true;
+}
+function setPreset(code,reset=false){
+ const mp=MARKETPLACES[code];
+ if(!reset && current===code)return;
+ if(reset||!current||MARKETPLACES[current].currency!==mp.currency){
+  controls.manual.checked=false;
+  frozenRate=null;
+ }
+ current=controls.market.value=code;
+ for(const key of numeric)controls[key].value='0';
+ controls.product.value='';
+ controls.included.checked=false;
+ calculate();
+}
+function snapshot(){
+ const state=Object.fromEntries(numeric.map(k=>[k,controls[k].value]));
+ for(const k of ['market','product'])state[k]=controls[k].value;
+ for(const k of ['included','manual'])state[k]=controls[k].checked?'1':'0';
+ return {...state,rate:String(calculated.rate),snapshot:String(calculated.rate)};
+}
+function restore(state){
+ if(!state||!marketCode(state.market))return false;
+ setPreset(state.market,true);
+ controls.product.value=String(state.product??'').slice(0,96);
+ for(const key of numeric){
+  const val=Number(state[key]), input=controls[key];
+  if(state[key]!==''&&state[key]!==undefined&&Number.isFinite(val)&&val>=Number(input.min)&&val<=Number(input.max)){
+   input.value=String(val);
+   if(!input.validity.valid)input.value=input.defaultValue;
+  }
+ }
+ controls.included.checked=state.included==='1';
+ const rate=Number(state.snapshot),manual=Number(state.rate);
+ frozenRate=positive(rate)?rate:null;
+ if(state.manual==='1'&&positive(manual)&&MARKETPLACES[state.market].currency!=='USD'){
+  controls.manual.checked=true;
+  controls.rate.value=String(manual);
+ }
+ return calculate();
+}
+function loadSaved(){
+ try{const list=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(list)?list.filter(item=>item&&typeof item.name==='string'&&item.state&&marketCode(item.state.market)).slice(0,15):[];}
+ catch{return [];}
+}
+function writeSaved(list){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(list));return true;}
+ catch{note('This browser could not update local scenario storage.');return false;}
+}
+function renderSaved(){
+ const list=loadSaved();
+ byId('saved').replaceChildren(...list.map(({name,state},index)=>{
+  const row=node('div',null,'fc-saved');
+  row.append(node('span',name+' · '+MARKETPLACES[state.market].currency));
+  for(const act of ['Load','Delete']){
+   const button=node('button',act);button.type='button';button.dataset.fcSaved=act;button.dataset.index=String(index);
+   button.setAttribute('aria-label',act+' '+name);
+   row.append(button);
+  }
+  return row;
+ }));
+}
+async function refresh(){
+ const b=byId('refresh');
+ b.disabled=true;
+ try{
+  const response=await fetch('https://open.er-api.com/v6/latest/USD',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)});
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(data.base_code!=='USD'||!data.rates)throw Error();
+  const rates={};
+  const currencies=new Set(Object.values(MARKETPLACES).map(mp=>mp.currency));
+  for(const c of currencies){const rate=1/Number(data.rates[c]);if(positive(rate))rates[c]=rate;}
+  const currency=MARKETPLACES[current].currency;
+  if(currency!=='USD'&&!rates[currency])throw Error();
+  live.rates=rates;
+  live.when=data.time_last_update_unix?new Date(data.time_last_update_unix*1000).toISOString().slice(0,10):'';
+  if(!controls.manual.checked)frozenRate=null;
+  calculate();
+  note(controls.manual.checked?'Live rates updated. Your manual rate still applies.':'Live rates updated where available.');
+ }catch{
+  const mp=MARKETPLACES[current];
+  note('Could not refresh live rates. Still using: '+rateDetails(mp).source+'.');
+ }finally{b.disabled=false;}
+}
+async function copy(text,success){
+ try{
+  if(navigator.clipboard&&isSecureContext)await navigator.clipboard.writeText(text);
+  else{
+   const el=node('textarea',text);el.style.position='fixed';el.style.left='-9999px';root.append(el);el.select();
+   const ok=document.execCommand('copy');el.remove();
+   if(!ok)throw Error();
+  }
+  note(success);
+ }catch{note('Copy was unavailable in this browser.');}
+}
+function reportLines(){
+ const r=calculated;
+ const lines=['Product: '+(controls.product.value.trim()||'Not specified'),r.mp.name+' | 1 '+r.mp.currency+' = '+fmtRate(r.rate)+' USD ('+r.source+')',byId('winner').textContent,'Monthly units: '+r.input.units,''];
+ for(const mode of ['FBA','FBM']){
+  const p=r[mode];
+  lines.push(mode+' unit profit: '+money(p.profit*r.rate)+' | Monthly: '+money(p.profit*r.rate*r.input.units),mode+' margin: '+percent(p.margin)+' | ROI: '+percent(p.roi)+' | Gross break-even: '+(p.breakEven===null?'Unavailable':money(p.breakEven*r.rate)));
+ }
+ lines.push('','Per-unit breakdown (USD) — FBA / FBM');
+ for(const row of r.rows)lines.push(row[0]+': '+money(row[1]*r.rate)+' / '+money(row[2]*r.rate));
+ lines.push('','Estimates based on supplied assumptions. Check current fees with Amazon.');
+ return lines;
+}
+function loadPdf(){
+ if(window.jspdf?.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
+ if(pdfLibrary)return pdfLibrary;
+ pdfLibrary=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  let timer=0;
+  const fail=()=>{clearTimeout(timer);script.remove();pdfLibrary=null;reject(Error('PDF unavailable'));};
+  script.src='https://cdn.jsdelivr.net/npm/jspdf@4.1.0/dist/jspdf.umd.min.js';
+  script.referrerPolicy='no-referrer';
+  script.onload=()=>{clearTimeout(timer);window.jspdf?.jsPDF?resolve(window.jspdf.jsPDF):fail();};
+  script.onerror=fail;
+  timer=setTimeout(fail,8000);
+  document.head.append(script);
+ });
+ return pdfLibrary;
+}
+async function downloadPdf(button){
+ const lines=reportLines();
+ button.disabled=true;
+ try{
+  const Pdf=await loadPdf();
+  const pdf=new Pdf();
+  pdf.setFontSize(17);
+  pdf.text('Amazon FBA vs FBM Profit Report',14,18);
+  pdf.setFontSize(10);
+  let y=29;
+  for(const line of lines){
+   const printable=line.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-').replace(/[^\u0020-\u00FF]/g,'?');
+   for(const part of (pdf.splitTextToSize(printable||' ',182))){
+    if(y>280){pdf.addPage();y=18;}
+    pdf.text(part,14,y);y+=5.3;
+   }
+  }
+  pdf.save('amazon-fba-fbm-profit-report.pdf');
+  note('PDF report downloaded.');
+ }catch{note('PDF creation is unavailable. Use Print results to save a PDF locally.');}
+ finally{button.disabled=false;}
+}
+form.addEventListener('submit',e=>{e.preventDefault();if(calculate(true))note('Profit recalculated.');});
+form.addEventListener('input',e=>{if(e.target!==controls.market)calculate();});
+controls.market.addEventListener('change',()=>{setPreset(controls.market.value);note('Marketplace changed. Enter costs in the selected currency.');});
+controls.manual.addEventListener('change',()=>{frozenRate=null;calculate();});
+root.addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button||!root.contains(button))return;
+ if(button.dataset.fcMarket){
+  if(button.dataset.fcMarket!==current){setPreset(button.dataset.fcMarket);note('Marketplace changed. Enter costs in the selected currency.');}
+  return;
+ }
+ if(button.dataset.fcSaved){
+  const list=loadSaved(),n=Number(button.dataset.index),item=list[n];
+  if(!item)return;
+  if(button.dataset.fcSaved==='Load'){restore(item.state);note('Loaded '+item.name+'.');}
+  else{list.splice(n,1);if(writeSaved(list)){renderSaved();note('Scenario deleted.');}}
+  return;
+ }
+ const act=button.dataset.fcAct;
+ if(act==='refresh'){refresh();return;}
+ if(act==='reset'){
+  setPreset('IE',true);
+  if(location.hash.includes('market='))history.replaceState(null,'',location.pathname+location.search);
+  note('Inputs reset to zero.');return;
+ }
+ if(!act||!calculate(true))return;
+ if(act==='compare'){byId('result-heading').focus();return;}
+ if(act==='print'){window.print();return;}
+ if(act==='pdf'){downloadPdf(button);return;}
+ if(act==='copy'){copy(reportLines().join('\n'),'Results copied.');return;}
+ if(act==='share'){
+  const url=new URL(location.href);
+  url.search='';
+  url.hash=new URLSearchParams(snapshot()).toString();
+  copy(url.href,'Scenario link copied.');return;
+ }
+ if(act==='save'){
+  const name=byId('scenario').value.trim()||controls.product.value.trim()||'Scenario';
+  if(writeSaved([{name,state:snapshot()},...loadSaved()].slice(0,15))){
+   byId('scenario').value='';
+   renderSaved();
+   note('Saved '+name+' in this browser.');
+  }
+ }
+});
+setPreset('IE',true);
+renderSaved();
+const params=new URLSearchParams(location.hash.slice(1));
+if(marketCode(params.get('market')))restore(Object.fromEntries(scenarioKeys.filter(key=>params.has(key)).map(key=>[key,params.get(key)])));
+
+
+})();
+//]]></script>
+  </main>
+</body>
+</html>
